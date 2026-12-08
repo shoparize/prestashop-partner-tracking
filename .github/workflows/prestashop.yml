@@ -52,9 +52,6 @@ jobs:
           COMPOSERV1: ${{ matrix.composerv1 }}
           MYSQL_PORT: ${{ job.services.mysql.ports['3306'] }}
         run: make before_script
-      - name: Set-up .env
-        run: |
-          echo '{"github-oauth": {"github.com": "${{ secrets.GH_REPO_ALLOWED_TOKEN }}"}}' > $GITHUB_WORKSPACE/auth.json
       - name: Run tests
         env:
           BRANCH: ${{ matrix.branch }}
@@ -79,9 +76,6 @@ jobs:
         with:
           php-version: '7.2'
           tools: composer:v1
-      - name: Set-up .env
-        run: |
-          echo '{"github-oauth": {"github.com": "${{ secrets.GH_REPO_ALLOWED_TOKEN }}"}}' > $GITHUB_WORKSPACE/auth.json
       - name: Build release
         run: |
           git fetch origin --unshallow --tags
